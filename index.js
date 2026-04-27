@@ -1,12 +1,20 @@
-import Server from './src/server/config.js'
-import router from './src/routes/index.routes.js'
+import express from 'express'
+import cors from 'cors'
+import morgan from 'morgan'
+import connectDB from './src/server/db.js'
+import socioRoutes from './src/routes/socio.routes.js'
 
-// instanciar la clase server
-const server = new Server();
+const app = express()
+const PORT = process.env.PORT || 3000
 
+app.use(cors())
+app.use(morgan('dev'))
+app.use(express.json())
 
-//agregar las rutas del proyecto
-server.app.use('/api',router)
+app.use('/api/socios', socioRoutes)
 
-//escuche el puerto. invocar al metodo listen
-server.listen();
+connectDB().then(() => {
+    app.listen(PORT, () => {
+        console.log(`Servidor corriendo en puerto ${PORT}`)
+    })
+})

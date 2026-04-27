@@ -52,17 +52,16 @@ export const getSocioById = async (req, res) => {
 // PUT - actualizar los datos de un socio
 export const updateSocio = async (req, res) => {
   try {
-    const socioActualizado = await Socio.findByIdAndUpdate(
-      req.params.id,
-      req.params.body,
-      { new: true, runValidators: true },
-    );
-    if (!socioActualizado) {
+    const socioBuscado = await Socio.findById(req.params.id);
+    if (!socioBuscado) {
       return res
         .status(404)
         .json({ mensaje: "Error! ID de Socio no encontrado" });
     }
-    res.status(200).json(socioActualizado);
+
+    //aqui queremos editar el socio
+    await Socio.updateOne({ _id: req.params.id }, req.body);
+    res.status(200).json({ mensaje: "El Socio fue actualizado correctamente" });
   } catch (error) {
     if (error.code === 11000) {
       return res
