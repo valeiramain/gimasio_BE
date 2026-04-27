@@ -1,5 +1,23 @@
 import Socio from "../models/socio.model.js";
 
+// POST - crear socio
+export const createSocio = async (req, res) => {
+  try {
+    const nuevoSocio = new Socio(req.body);
+    await nuevoSocio.save();
+    res.status(201).json({ mensaje: "Socio creado correctamente" });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res
+        .status(400)
+        .json({ mensaje: "Error! El email ya está registrado" });
+    }
+    res
+      .status(500)
+      .json({ mensaje: "Error al crear un socio", error: error.message });
+  }
+};
+
 // GET - listar todos los socios
 export const getSocios = async (req, res) => {
   try {
@@ -15,18 +33,44 @@ export const getSocios = async (req, res) => {
   }
 };
 
-
 // GET por ID - listar socio por ID
-export const getSocioById = async (req,res) =>{
-    try{
-        const socio = await Socio.findById(req.params.id)
-        if (!socio){
-            return res.status(404).json({ mensaje: "Socio no encontrado" });
-        }
-        res.status(200).json(socio)
-    }catch(error){
-        res
-      .status(500)
-      .json({ mensaje: "Error al obtener el socio por ID", error: error.message });
+export const getSocioById = async (req, res) => {
+  try {
+    const socio = await Socio.findById(req.params.id);
+    if (!socio) {
+      return res.status(404).json({ mensaje: "Socio no encontrado" });
     }
-}
+    res.status(200).json(socio);
+  } catch (error) {
+    res
+      .status(500)
+      .json({
+        mensaje: "Error al obtener el socio por ID",
+        error: error.message,
+      });
+  }
+};
+
+// PUT - actualizar los datos de un socio
+export const updateSocio = async (req, res) => {
+  try {
+    const socioActualizado = await Socio.findByIdAndUpdate(
+      req.params.id,
+      req.params.body,
+      { new: true, runValidators: true },
+    );
+    if (!socioActualizado) {
+      return res
+        .status(404)
+        .json({ mensaje: "Error! ID de Socio no encontrado" });
+    }
+    res.status(200).json(socioActualizado);
+  } catch (error) {
+    if (error.code === 11000) {
+                return res.status(400).json({ mensaje: 'El email ya está registrado para otro usuario' })
+            }
+    res
+      .status(500)
+      .json({ mensaje: "Error al actualizar el socio", error: error.message });
+  }
+};
