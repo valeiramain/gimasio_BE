@@ -42,12 +42,10 @@ export const getSocioById = async (req, res) => {
     }
     res.status(200).json(socio);
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        mensaje: "Error al obtener el socio por ID",
-        error: error.message,
-      });
+    res.status(500).json({
+      mensaje: "Error al obtener el socio por ID",
+      error: error.message,
+    });
   }
 };
 
@@ -67,10 +65,27 @@ export const updateSocio = async (req, res) => {
     res.status(200).json(socioActualizado);
   } catch (error) {
     if (error.code === 11000) {
-                return res.status(400).json({ mensaje: 'El email ya está registrado para otro usuario' })
-            }
+      return res
+        .status(400)
+        .json({ mensaje: "El email ya está registrado para otro usuario" });
+    }
     res
       .status(500)
       .json({ mensaje: "Error al actualizar el socio", error: error.message });
+  }
+};
+
+// DELETE - eliminar socio
+export const deleteSocio = async (req, res) => {
+  try {
+    const socioEliminado = await Socio.findByIdAndDelete(req.params.id);
+    if (!socioEliminado) {
+      return res.status(404).json({ mensaje: "Socio no encontrado" });
+    }
+    res.status(200).json({ mensaje: "Socio eliminado correctamente" });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ mensaje: "No se pudo eliminar el socio", error: error.message });
   }
 };
