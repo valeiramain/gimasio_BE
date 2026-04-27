@@ -1,0 +1,27 @@
+{
+  "name": "gimnasio-backend",
+  "version": "1.0.0",
+  "description": "prueba inicial de proyecto de gimnasio",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --env-file .env --watch index.js"
+  },
+  "keywords": [
+    "middlewares",
+    "routes",
+    "DB mongo"
+  ],
+  "author": "Valentina Iramain",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.5.0",
+    "morgan": "^1.10.1"
+  }
+}
