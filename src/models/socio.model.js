@@ -24,7 +24,10 @@ const socioSchema = new mongoose.Schema(
     telefono: {
       type: String,
       trim: true,
-      maxlength: 20,
+      required: true,
+      minLength: 3,
+      maxlength: 20
+      ,
     },
     activo: {
       type: Boolean,
