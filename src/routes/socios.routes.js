@@ -4,7 +4,7 @@ import {getSocios,getSocioById,createSocio,updateSocio,deleteSocio} from '../con
 
 const router = Router()
 
-//contruir la ruta: http://localhost:3000/api/usuarios
+//contruir la ruta: http://localhost:3000/api/socios
 router.get('/', getSocios)
 router.get('/:id', getSocioById)
 router.post('/', validacionSocio, createSocio)
